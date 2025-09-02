@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto de Extensão - Angústias na Medicina</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f8ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background-color: #1a75bc;
+            color: white;
+            border-radius: 10px 10px 0 0;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .page {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        #intro-page {
+            display: block;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #1a75bc;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #145a93;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .thank-you {
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .thank-you h2 {
+            color: #1a75bc;
+            margin-bottom: 20px;
+        }
+        
+        .privacy-note {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 30px;
+            font-style: italic;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Projeto de Extensão: Angústias na Medicina</h1>
+            <p>Um espaço para refletir sobre os desafios da formação médica</p>
+        </header>
+        
+        <!-- Página de Introdução -->
+        <div id="intro-page" class="page">
+            <h2>Bem-vindo ao nosso projeto</h2>
+            <p>Estamos realizando uma pesquisa para compreender melhor as principais angústias e desafios enfrentados por estudantes de medicina durante sua formação.</p>
+            <p>Sua participação é muito valiosa para nós e ajudará a desenvolver melhores estratégias de apoio ao estudante de medicina.</p>
+            <p>Você será convidado(a) a:</p>
+            <ol>
+                <li>Informar em qual semestre está cursando</li>
+                <li>Compartilhar sua principal angústia relacionada ao curso de medicina</li>
+            </ol>
+            <p>Todas as informações serão mantidas em <strong>completo anonimato</strong> e utilizadas apenas para fins acadêmicos.</p>
+            <button class="btn" onclick="showPage('consent-page')">Concordo em participar</button>
+        </div>
+        
+        <!-- Página de Consentimento -->
+        <div id="consent-page" class="page">
+            <h2>Termo de Consentimento</h2>
+            <p>Antes de começarmos, gostaríamos de confirmar seu consentimento para participar desta pesquisa.</p>
+            <p>Este projeto tem como objetivo identificar as principais angústias dos estudantes de medicina, para que possamos desenvolver melhores formas de apoio durante a formação.</p>
+            <p>Sua participação envolverá:</p>
+            <ul>
+                <li>Informar o semestre que está cursando</li>
+                <li>Compartilhar sua principal angústia relacionada ao curso de medicina</li>
+            </ul>
+            <p><strong>É importante ressaltar que:</strong></p>
+            <ul>
+                <li>Sua participação é voluntária</li>
+                <li>Você pode desistir a qualquer momento</li>
+                <li>Seus dados serão anônimos e confidenciais</li>
+                <li>As informações serão usadas apenas para fins acadêmicos</li>
+            </ul>
+            <div class="privacy-note">
+                <p>Este projeto foi aprovado pelo comitê de ética da instituição e segue todas as diretrizes de pesquisa com seres humanos.</p>
+            </div>
+            <button class="btn" onclick="showPage('semester-page')">Concordo e desejo continuar</button>
+            <button class="btn" onclick="showPage('intro-page')" style="background-color: #6c757d; margin-left: 10px;">Voltar</button>
+        </div>
+        
+        <!-- Página de Informações do Semestre -->
+        <div id="semester-page" class="page">
+            <h2>Informe o seu semestre</h2>
+            <p>Para contextualizar sua experiência, por favor, selecione em qual semestre você está atualmente:</p>
+            <div class="form-group">
+                <label for="semester">Semestre atual:</label>
+                <select id="semester">
+                    <option value="">Selecione o semestre</option>
+                    <option value="1">1º Semestre</option>
+                    <option value="2">2º Semestre</option>
+                    <option value="3">3º Semestre</option>
+                    <option value="4">4º Semestre</option>
+                    <option value="5">5º Semestre</option>
+                    <option value="6">6º Semestre</option>
+                    <option value="7">7º Semestre</option>
+                    <option value="8">8º Semestre</option>
+                    <option value="9">9º Semestre</option>
+                    <option value="10">10º Semestre</option>
+                    <option value="11">11º Semestre</option>
+                    <option value="12">12º Semestre</option>
+                </select>
+            </div>
+            <button class="btn" onclick="goToAnguishPage()">Próximo</button>
+            <button class="btn" onclick="showPage('consent-page')" style="background-color: #6c757d; margin-left: 10px;">Voltar</button>
+        </div>
+        
+        <!-- Página de Angústia -->
+        <div id="anguish-page" class="page">
+            <h2>Compartilhe sua angústia</h2>
+            <p>Agora, por favor, descreva abaixo qual é sua principal angústia em relação ao curso de medicina:</p>
+            <div class="form-group">
+                <textarea id="anguish-text" placeholder="Descreva aqui sua principal angústia, preocupação ou desafio enfrentado durante o curso de medicina..."></textarea>
+            </div>
+            <button class="btn" onclick="submitForm()">Enviar</button>
+            <button class="btn" onclick="showPage('semester-page')" style="background-color: #6c757d; margin-left: 10px;">Voltar</button>
+        </div>
+        
+        <!-- Página de Agradecimento -->
+        <div id="thankyou-page" class="page">
+            <div class="thank-you">
+                <h2>Obrigado pela sua participação!</h2>
+                <p>Sua contribuição é muito importante para o nosso projeto de extensão e para melhor compreensão dos desafios enfrentados pelos estudantes de medicina.</p>
+                <p>Lembramos que todas as informações fornecidas são <strong>totalmente anônimas</strong> e serão utilizadas apenas para fins acadêmicos.</p>
+                <p>Seus insights nos ajudarão a desenvolver melhores estratégias de apoio aos estudantes de medicina.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Projeto de Extensão Universitária - Faculdade de Medicina</p>
+            <p>© 2023 - Todos os direitos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        // Função para navegar entre as páginas
+        function showPage(pageId) {
+            // Oculta todas as páginas
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Mostra a página solicitada
+            document.getElementById(pageId).style.display = 'block';
+            
+            // Rola para o topo da página
+            window.scrollTo(0, 0);
+        }
+        
+        // Função para ir para a página de angústia (com validação)
+        function goToAnguishPage() {
+            const semester = document.getElementById('semester').value;
+            if (semester === "") {
+                alert("Por favor, selecione o semestre que você está cursando.");
+                return;
+            }
+            showPage('anguish-page');
+        }
+        
+        // Função para enviar o formulário
+        function submitForm() {
+            const anguishText = document.getElementById('anguish-text').value.trim();
+            if (anguishText === "") {
+                alert("Por favor, descreva sua angústia antes de enviar.");
+                return;
+            }
+            
+            // Aqui você normalmente enviaria os dados para um servidor
+            // Como é apenas um exemplo, vamos apenas mostrar a página de agradecimento
+            showPage('thankyou-page');
+            
+            // Em uma implementação real, você enviaria os dados para processamento
+            // const semester = document.getElementById('semester').value;
+            // const data = { semester, anguishText };
+            // console.log("Dados coletados:", data);
+        }
+    </script>
+</body>
+</html>
